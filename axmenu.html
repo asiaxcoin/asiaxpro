@@ -1,149 +1,186 @@
-<!doctype html>
-<html lang="hi">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
-  <title>ASIAX MENU - Mobile UI</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>ASIAXPRO | Pool Leadership</title>
   <style>
-    :root {
-      --bg: #0a0e1a; --card: rgba(20, 30, 50, 0.8); --glass: rgba(255,255,255,0.05);
-      --accent: #00d4ff; --success: #00ff88; --warning: #ffaa00; --error: #ff4757; 
-      --yellow: #facc15; --pink: #ec4899; --green: #10b981; --muted: #a0b0c0;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
-    * { margin:0; padding:0; box-sizing:border-box; }
-    html, body { height:100%; font-family:'Inter',system-ui,sans-serif; }
+
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
-      background: linear-gradient(135deg, #0a0e1a 0%, #1a1f2e 50%, #0a0e1a 100%);
-      color: #e8f0ff; padding-bottom: 20px; overflow-x: hidden;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(230, 184, 48, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 85% 90%, rgba(184, 134, 11, 0.16) 0%, transparent 45%),
+        linear-gradient(180deg, #0c0d14 0%, #07070b 100%);
+      color: #f8f9fc;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
     }
-    .app { max-width: 420px; margin: 0 auto; padding: 16px; }
-    
-    .topbar {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 16px; margin-bottom: 16px; backdrop-filter: blur(20px);
-      background: rgba(10,14,26,0.8); border-radius: 20px; border: 1px solid rgba(255,255,255,0.1);
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      background: linear-gradient(165deg, #171824 0%, #101119 100%);
+      border: 1px solid rgba(245, 208, 97, 0.35);
+      border-radius: 22px;
+      padding: 28px 20px;
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.72),
+        0 0 28px rgba(212, 175, 55, 0.1);
+      text-align: center;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .custom-logo { width: 120px; height: 48px; object-fit: contain; }
-    .menu-title { 
-      font-size: 1.2rem; font-weight: 700; 
-      background: linear-gradient(135deg, var(--accent), #00ff88); 
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+
+    .header {
+      margin-bottom: 22px;
     }
-    
-    .card-app {
-      background: var(--glass); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px;
-      padding: 20px; margin-bottom: 16px; backdrop-filter: blur(20px);
-      box-shadow: 0 8px 32px rgba(0,0,0,0.3); animation: float 6s ease-in-out infinite;
+
+    .brand {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      background: linear-gradient(90deg, #fff0b3 0%, #f5c842 45%, #c98f16 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(245, 200, 66, 0.25));
     }
-    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
-    
-    /* ✅ CYAN MENU ITEMS - FULL GLOW! */
-    .menu-item {
-      border-radius: 16px; padding: 16px 20px; margin-bottom: 12px; border: none; 
-      transition: all 0.3s; display: flex; justify-content: space-between; align-items: center;
-      background: rgba(0,212,255,0.1); /* CYAN BG */
-      border: 1px solid rgba(0,212,255,0.2); /* CYAN BORDER */
+
+    .subtitle {
+      font-size: 13px;
+      color: #b8bdd0;
+      margin-top: 6px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
     }
-    .menu-item:hover { 
-      transform: translateX(8px); 
-      box-shadow: 0 8px 25px rgba(0,212,255,0.3); /* CYAN GLOW */
-      border-color: var(--accent);
+
+    .status-pill {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #ffdc73;
+      background: rgba(245, 200, 66, 0.12);
+      border: 1px solid rgba(245, 200, 66, 0.45);
     }
-    .menu-item:last-child { margin-bottom: 0; }
-    
-    .menu-icon { font-size: 1.3rem; margin-right: 12px; width: 24px; text-align: center; }
-    .menu-text { font-weight: 600; font-size: 1rem; flex: 1; }
-    .menu-arrow { font-size: 0.9rem; color: var(--muted); }
-    
-    /* ICON COLORS */
-    .team-item { border-left: 4px solid var(--accent); }
-    .team-item .menu-icon { color: var(--accent); }
-    
-    .invest-item { border-left: 4px solid var(--yellow); }
-    .invest-item .menu-icon { color: var(--yellow); }
-    
-    .links-item { border-left: 4px solid var(--green); }
-    .links-item .menu-icon { color: var(--green); }
-    
-    .offers-item { border-left: 4px solid var(--pink); }
-    .offers-item .menu-icon { color: var(--pink); }
-    
-    .home-btn {
-      background: linear-gradient(135deg, var(--accent), #00ff88); color: #000;
-      border-radius: 12px; padding: 8px 16px; font-size: 0.85rem; font-weight: 600;
-      min-height: auto; min-width: 80px; white-space: nowrap; margin-top: 16px;
+
+    .message-box {
+      background: linear-gradient(180deg, rgba(245, 200, 66, 0.08) 0%, rgba(23, 25, 38, 0.92) 100%);
+      border: 1px solid rgba(245, 200, 66, 0.25);
+      border-top: 2px solid rgba(245, 200, 66, 0.6);
+      border-radius: 18px;
+      padding: 24px 18px;
+      margin-bottom: 20px;
     }
-    
-    @media (max-width: 360px) { 
-      .app { padding: 12px; } 
-      .card-app { padding: 16px; } 
-      .menu-item { padding: 14px 16px; }
+
+    .headline {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 14px;
+      line-height: 1.35;
+      text-shadow: 0 0 14px rgba(245, 200, 66, 0.2);
+    }
+
+    .headline span {
+      color: #ffdc73;
+    }
+
+    .message-text {
+      font-size: 14px;
+      color: #d0d5e6;
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+
+    .message-text:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight-note {
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffdc73;
+      margin-top: 4px;
+      letter-spacing: 0.3px;
+    }
+
+    .footer-note {
+      margin-top: 10px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 11px;
+      color: #848aa3;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 380px) {
+      .container {
+        padding: 22px 16px;
+        border-radius: 18px;
+      }
+      .brand {
+        font-size: 24px;
+      }
+      .headline {
+        font-size: 18px;
+      }
+      .message-text {
+        font-size: 13.5px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <!-- TOPBAR WITH LOGO -->
-    <div class="topbar">
-      <div class="brand">
-        <img src="prologo.png" class="custom-logo" alt="ASIAX" />
-      </div>
-      <button id="homeBtn" class="home-btn">
-        <i class="fas fa-arrow-left"></i> Home
-      </button>
-    </div><!-- MAIN MENU CARDS -->
-    <div class="card-app">
-      <div style="text-align:center;margin-bottom:20px;">
-        <div class="menu-title">𝐀𝐒𝐈𝐀𝐗 𝐌𝐄𝐍𝐔</div>
+  <div class="container">
+    <div class="header">
+      <div class="brand">ASIAXPRO</div>
+      <div class="subtitle">Pool Leadership</div>
+    </div>
+
+    <div class="status-pill">Coming Soon</div>
+
+    <div class="message-box">
+      <div class="headline">
+        Big Updates Are Coming for <span> Pool Leaders</span>
       </div>
 
-      <!-- TEAM BUTTON -->
-      <button class="menu-item team-item" onclick="window.location.href='axteam50.html'">
-        <div style="display:flex;align-items:center;">
-          <i class="fas fa-users menu-icon"></i>
-         <span class="menu-text" style="color: white !important;">𝐌𝐘 𝟓𝟎 𝐋𝐄𝐕𝐄𝐋</span>
-        </div>
-        <i class="fas fa-chevron-right menu-arrow"></i>
-      </button>
+      <p class="message-text">
+        We are working on something truly special for our dedicated Pool Leadership community.
+      </p>
 
-      <!-- INVESTMENT BUTTON -->
-      <button class="menu-item invest-item" onclick="window.location.href='axmyinvest.html'">
-        <div style="display:flex;align-items:center;">
-          <i class="fas fa-coins menu-icon"></i>
-          <span class="menu-text" style="color: white !important;">𝐌𝐘 𝐈𝐍𝐕𝐄𝐒𝐓𝐌𝐄𝐍𝐓</span>
-        </div>
-        <i class="fas fa-chevron-right menu-arrow"></i>
-      </button>
+      <p class="message-text">
+        A range of exciting new rewards, exclusive leadership benefits, and next-level opportunities are on the way to recognize your growth and commitment.
+      </p>
 
-      <!-- LINKS BUTTON -->
-      <button class="menu-item links-item" onclick="window.open('https://t.me/asiax_pro')">
-        <div style="display:flex;align-items:center;">
-          <i class="fas fa-link menu-icon"></i>
-          <span class="menu-text" style="color: white !important;">𝐀𝐒𝐈𝐀𝐗 𝐀𝐋𝐋 𝐋𝐈𝐍𝐋𝐒</span>
-        </div>
-        <i class="fas fa-chevron-right menu-arrow"></i>
-      </button>
+      <p class="highlight-note">
+        Stay tuned — your journey is about to get even bigger.
+      </p>
+    </div>
 
-      <!-- OFFERS BUTTON -->
-      <button class="menu-item offers-item" onclick="window.open('https://t.me/asiax_offers')">
-        <div style="display:flex;align-items:center;">
-          <i class="fas fa-gift menu-icon"></i>
-          <span class="menu-text" style="color: white !important;">𝐀𝐒𝐈𝐀𝐗 𝐀𝐋𝐋 𝐎𝐅𝐅𝐄𝐑𝐒</span>
-        </div>
-        <i class="fas fa-chevron-right menu-arrow"></i>
-      </button>
+    <div class="footer-note">
+      ASIAXPRO Community Announcement<br />
+      Official updates will be shared soon
     </div>
   </div>
-
-  <script>
-    // HOME BUTTON
-    document.getElementById('homeBtn').onclick = () => {
-      window.location.href = 'axpro.html'; // YE BADALO!
-    };
-  </script>
 </body>
 </html>
