@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>ASIAXPRO | Silver Lifetime Reward</title>
   <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
   <style>
@@ -11,26 +11,40 @@
       margin: 0;
       padding: 0;
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
-      background: radial-gradient(circle at top, #1b1810 0%, #0b0b0e 65%);
-      color: #f5f5f5;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(230, 184, 48, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 85% 90%, rgba(184, 134, 11, 0.14) 0%, transparent 45%),
+        linear-gradient(180deg, #0c0d14 0%, #07070b 100%);
+      color: #f8f9fc;
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 16px;
+      padding: 14px;
     }
 
     .container {
       width: 100%;
-      max-width: 440px;
-      background: #141418;
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+      max-width: 420px;
+      margin: 0 auto;
+      background: linear-gradient(165deg, #171824 0%, #101119 100%);
+      border: 1px solid rgba(245, 208, 97, 0.35);
+      border-radius: 22px;
+      padding: 22px 18px;
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.72),
+        0 0 28px rgba(212, 175, 55, 0.08);
     }
 
     .header {
@@ -39,68 +53,76 @@
     }
 
     .brand {
-      font-size: 26px;
+      font-size: 28px;
       font-weight: 800;
-      letter-spacing: 1px;
-      background: linear-gradient(90deg, #f5d76e, #d4af37, #b8860b);
+      letter-spacing: 1.5px;
+      background: linear-gradient(90deg, #fff0b3 0%, #f5c842 45%, #c98f16 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(245, 200, 66, 0.25));
     }
 
     .subtitle {
       font-size: 13px;
-      color: #a5a5b1;
-      margin-top: 4px;
+      color: #b8bdd0;
+      margin-top: 5px;
+      letter-spacing: 0.4px;
     }
 
     .connect-btn {
       width: 100%;
-      padding: 13px;
+      padding: 14px;
       border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #f5d76e, #c9971c);
-      color: #111;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ffe899 0%, #e8b931 55%, #b8840f 100%);
+      color: #0e0e12;
       font-size: 15px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      transition: opacity 0.2s;
+      box-shadow: 0 6px 20px rgba(232, 185, 49, 0.28);
+      transition: transform 0.15s ease, opacity 0.2s ease;
       margin-bottom: 16px;
     }
 
-    .connect-btn:hover {
-      opacity: 0.92;
+    .connect-btn:active {
+      transform: scale(0.98);
     }
 
     .wallet-bar {
       display: none;
       justify-content: space-between;
       align-items: center;
-      background: #1e1e24;
-      border: 1px solid #2f2f39;
-      border-radius: 12px;
+      gap: 8px;
+      background: #1d2030;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 13px;
       padding: 10px 14px;
       margin-bottom: 16px;
       font-size: 13px;
+      color: #e4e7f2;
+      font-weight: 600;
     }
 
     .badge {
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       text-transform: uppercase;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
     }
 
     .badge-silver {
-      background: rgba(46, 204, 113, 0.15);
-      color: #2ecc71;
-      border: 1px solid rgba(46, 204, 113, 0.4);
+      background: rgba(0, 230, 118, 0.14);
+      color: #00e676;
+      border: 1px solid rgba(0, 230, 118, 0.45);
     }
 
     .badge-none {
-      background: rgba(231, 76, 60, 0.15);
-      color: #e74c3c;
-      border: 1px solid rgba(231, 76, 60, 0.4);
+      background: rgba(255, 92, 108, 0.14);
+      color: #ff6b7a;
+      border: 1px solid rgba(255, 92, 108, 0.45);
     }
 
     .stats-grid {
@@ -111,63 +133,78 @@
     }
 
     .stat-card {
-      background: #1b1b21;
-      border: 1px solid #2b2b35;
-      border-radius: 14px;
-      padding: 14px 12px;
+      background: linear-gradient(180deg, #1f2233 0%, #171926 100%);
+      border: 1px solid rgba(245, 200, 66, 0.18);
+      border-top: 2px solid rgba(245, 200, 66, 0.55);
+      border-radius: 15px;
+      padding: 14px 10px;
       text-align: center;
+      min-width: 0;
     }
 
     .stat-label {
       font-size: 11px;
-      color: #9b9ba8;
-      margin-bottom: 6px;
+      color: #a9b0c7;
+      margin-bottom: 7px;
+      line-height: 1.3;
     }
 
     .stat-value {
-      font-size: 17px;
-      font-weight: 700;
-      color: #f5d76e;
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffdc73;
+      word-break: break-word;
     }
 
     .timer-box {
-      background: #1b1b21;
-      border: 1px dashed rgba(212, 175, 55, 0.35);
-      border-radius: 14px;
-      padding: 16px;
+      background: linear-gradient(180deg, rgba(245, 200, 66, 0.08) 0%, rgba(23, 25, 38, 0.9) 100%);
+      border: 1px dashed rgba(245, 200, 66, 0.5);
+      border-radius: 16px;
+      padding: 18px 12px;
       text-align: center;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .timer-label {
       font-size: 12px;
-      color: #a5a5b1;
+      color: #b8bdd0;
       margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
     }
 
     .timer-value {
-      font-size: 24px;
+      font-size: 25px;
       font-weight: 800;
-      color: #fff;
-      letter-spacing: 1px;
+      color: #ffffff;
+      letter-spacing: 1.2px;
+      text-shadow: 0 0 14px rgba(245, 200, 66, 0.25);
     }
 
     .action-btn {
       width: 100%;
-      padding: 13px;
+      padding: 14px;
       border: none;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: 700;
+      border-radius: 14px;
+      font-size: 15.5px;
+      font-weight: 800;
       cursor: pointer;
-      background: linear-gradient(135deg, #f5d76e, #c9971c);
-      color: #111;
-      margin-top: 6px;
+      background: linear-gradient(135deg, #ffe899 0%, #e8b931 55%, #b8840f 100%);
+      color: #0e0e12;
+      box-shadow: 0 6px 22px rgba(232, 185, 49, 0.28);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+      margin-top: 4px;
+    }
+
+    .action-btn:active:not(:disabled) {
+      transform: scale(0.98);
     }
 
     .action-btn:disabled {
-      background: #2c2c35;
-      color: #777;
+      background: #262938;
+      color: #7d839b;
+      border: 1px solid #32364a;
+      box-shadow: none;
       cursor: not-allowed;
     }
 
@@ -176,16 +213,35 @@
       font-size: 12.5px;
       text-align: center;
       min-height: 18px;
-      color: #f5d76e;
+      color: #ffdc73;
       word-break: break-word;
+      line-height: 1.4;
     }
 
     .footer-note {
       margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
       text-align: center;
       font-size: 11px;
-      color: #70707c;
-      line-height: 1.5;
+      color: #848aa3;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 380px) {
+      .container {
+        padding: 18px 14px;
+        border-radius: 18px;
+      }
+      .brand {
+        font-size: 24px;
+      }
+      .stat-value {
+        font-size: 16px;
+      }
+      .timer-value {
+        font-size: 22px;
+      }
     }
   </style>
 </head>
@@ -260,7 +316,7 @@
 
     function setStatus(msg, isError = false) {
       const el = document.getElementById("statusMsg");
-      el.style.color = isError ? "#ff6b6b" : "#f5d76e";
+      el.style.color = isError ? "#ff6b7a" : "#ffdc73";
       el.innerText = msg;
     }
 
@@ -334,9 +390,9 @@
         ]);
 
         document.getElementById("poolBalance").innerText =
-          Number(ethers.utils.formatEther(poolBal)).toFixed(2) + " PRO";
+          Number(ethers.utils.formatEther(poolBal)).toFixed(2);
         document.getElementById("userBalance").innerText =
-          Number(ethers.utils.formatEther(userBal)).toFixed(2) + " PRO";
+          Number(ethers.utils.formatEther(userBal)).toFixed(2);
 
         const badge = document.getElementById("silverBadge");
         if (isSilver) {
