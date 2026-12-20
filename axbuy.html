@@ -208,6 +208,27 @@
       cursor: not-allowed;
     }
 
+    .back-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 12px;
+      margin-top: 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffdc73;
+      background: rgba(245, 200, 66, 0.08);
+      border: 1px solid rgba(245, 200, 66, 0.4);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .back-btn:active {
+      transform: scale(0.98);
+      background: rgba(245, 200, 66, 0.16);
+    }
+
     .status-msg {
       margin-top: 14px;
       font-size: 12.5px;
@@ -219,7 +240,7 @@
     }
 
     .footer-note {
-      margin-top: 18px;
+      margin-top: 16px;
       padding-top: 12px;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
       text-align: center;
@@ -283,6 +304,8 @@
     </button>
 
     <div id="statusMsg" class="status-msg"></div>
+
+    <a href="axpro2.html" class="back-btn">← Back to Home</a>
 
     <div class="footer-note">
       Network: Polygon PoS Mainnet<br />
