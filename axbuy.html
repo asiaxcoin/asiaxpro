@@ -52,20 +52,19 @@
       margin-bottom: 20px;
     }
 
-    .brand {
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      background: linear-gradient(90deg, #fff0b3 0%, #f5c842 45%, #c98f16 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .brand-logo {
+      height: 38px;
+      width: auto;
+      max-width: 220px;
+      object-fit: contain;
+      display: inline-block;
       filter: drop-shadow(0 2px 10px rgba(245, 200, 66, 0.25));
     }
 
     .subtitle {
       font-size: 13px;
       color: #b8bdd0;
-      margin-top: 5px;
+      margin-top: 6px;
       letter-spacing: 0.4px;
     }
 
@@ -150,7 +149,7 @@
     }
 
     .stat-value {
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 800;
       color: #ffdc73;
       word-break: break-word;
@@ -254,11 +253,11 @@
         padding: 18px 14px;
         border-radius: 18px;
       }
-      .brand {
-        font-size: 24px;
+      .brand-logo {
+        height: 32px;
       }
       .stat-value {
-        font-size: 16px;
+        font-size: 14.5px;
       }
       .timer-value {
         font-size: 22px;
@@ -269,7 +268,8 @@
 <body>
   <div class="container">
     <div class="header">
-      <div class="brand">ASIAXPRO</div>
+
+      <img src="problogo.png" alt="ASIAXPRO" class="brand-logo" />
       <div class="subtitle">Silver Lifetime Reward</div>
     </div>
 
@@ -285,11 +285,11 @@
     <div class="stats-grid">
       <div class="stat-card">
         <div class="stat-label">Reward Pool Balance</div>
-        <div id="poolBalance" class="stat-value">0.00</div>
+        <div id="poolBalance" class="stat-value">0.00000</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">Your Wallet Balance</div>
-        <div id="userBalance" class="stat-value">0.00</div>
+        <div id="userBalance" class="stat-value">0.00000</div>
       </div>
     </div>
 
@@ -330,11 +330,13 @@
     ];
 
     const ERC20_ABI = [
-      "function balanceOf(address account) view returns (uint256)"
+      "function balanceOf(address account) view returns (uint256)",
+      "function decimals() view returns (uint8)"
     ];
 
     let provider, signer, userAddress;
     let rewardContract, proContract;
+    let tokenDecimals = 18;
     let countdownInterval = null;
 
     function setStatus(msg, isError = false) {
@@ -388,6 +390,13 @@
         rewardContract = new ethers.Contract(REWARD_CONTRACT_ADDRESS, REWARD_ABI, signer);
         proContract = new ethers.Contract(PRO_TOKEN_ADDRESS, ERC20_ABI, signer);
 
+        // Token ke exact decimals contract se read karo
+        try {
+          tokenDecimals = await proContract.decimals();
+        } catch (e) {
+          tokenDecimals = 18;
+        }
+
         document.getElementById("connectBtn").style.display = "none";
         document.getElementById("walletBar").style.display = "flex";
         document.getElementById("walletAddress").innerText =
@@ -404,18 +413,20 @@
       if (!userAddress || !rewardContract) return;
 
       try {
+        // Pool balance seedha token contract se read kiya ja raha hai taaki exact pade hue coins dikhein
         const [poolBal, userBal, isSilver, eligible, nextTime] = await Promise.all([
-          rewardContract.availableRewards(),
+          proContract.balanceOf(REWARD_CONTRACT_ADDRESS),
           proContract.balanceOf(userAddress),
           rewardContract.isSilverMember(userAddress),
           rewardContract.canClaim(userAddress),
           rewardContract.nextClaimTime(userAddress)
         ]);
 
-        document.getElementById("poolBalance").innerText =
-          Number(ethers.utils.formatEther(poolBal)).toFixed(2);
-        document.getElementById("userBalance").innerText =
-          Number(ethers.utils.formatEther(userBal)).toFixed(2);
+        const formattedPool = Number(ethers.utils.formatUnits(poolBal, tokenDecimals));
+        const formattedUser = Number(ethers.utils.formatUnits(userBal, tokenDecimals));
+
+        document.getElementById("poolBalance").innerText = formattedPool.toFixed(5);
+        document.getElementById("userBalance").innerText = formattedUser.toFixed(5);
 
         const badge = document.getElementById("silverBadge");
         if (isSilver) {
@@ -427,7 +438,8 @@
         }
 
         const claimBtn = document.getElementById("claimBtn");
-        const poolEnough = poolBal.gte(ethers.utils.parseEther("0.0001"));
+        const minRequired = ethers.utils.parseUnits("0.0001", tokenDecimals);
+        const poolEnough = poolBal.gte(minRequired);
 
         if (countdownInterval) clearInterval(countdownInterval);
 
@@ -452,6 +464,7 @@
           startCountdown(nextTime.toNumber());
         }
       } catch (err) {
+        console.error(err);
         setStatus("Data load error:2.", true);
       }
     }
