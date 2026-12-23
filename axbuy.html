@@ -308,7 +308,7 @@
     <a href="index.html" class="back-btn">← Back to Home</a>
 
     <div class="footer-note">
-      Network: Polygon PoS Mainnet<br />
+      100% DECENTRALISED REWORDS<br />
       Claim every 8 hours (Silver Members Only)
     </div>
   </div>
@@ -427,7 +427,7 @@
         }
 
         const claimBtn = document.getElementById("claimBtn");
-        const poolEnough = poolBal.gte(ethers.utils.parseEther("0.01"));
+        const poolEnough = poolBal.gte(ethers.utils.parseEther("0.0001"));
 
         if (countdownInterval) clearInterval(countdownInterval);
 
@@ -445,7 +445,7 @@
           document.getElementById("timerLabel").innerText = "Reward Status";
           document.getElementById("timerValue").innerText = "READY NOW";
           claimBtn.disabled = false;
-          claimBtn.innerText = "Claim 0.01 coins";
+          claimBtn.innerText = "Claim Your coins";
         } else {
           claimBtn.disabled = true;
           claimBtn.innerText = "Wait for 8 Hours";
@@ -489,7 +489,7 @@
         const tx = await rewardContract.claimReward();
         setStatus("Transaction pending...");
         await tx.wait();
-        setStatus("Success! 0.01 Coins aapke wallet mein aa gaye.");
+        setStatus("Success! Coins aapke wallet mein aa gaye.");
         await refreshData();
       } catch (err) {
         setStatus(err.reason || err.message || "Claim failed.", true);
